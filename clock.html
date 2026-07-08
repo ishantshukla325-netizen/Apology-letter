@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Clock - Multiple Time Zones</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', monospace;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #fff;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 48px;
+    margin-bottom: 50px;
+    text-shadow: 0 0 20px rgba(100, 200, 255, 0.8);
+    color: #64c8ff;
+}
+
+.clocks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.clock-card {
+    background: linear-gradient(135deg, rgba(100, 200, 255, 0.1), rgba(150, 100, 255, 0.1));
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(100, 200, 255, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.clock-card:hover {
+    border-color: rgba(100, 200, 255, 0.8);
+    box-shadow: 0 8px 32px rgba(100, 200, 255, 0.4);
+    transform: translateY(-5px);
+}
+
+.timezone-name {
+    font-size: 20px;
+    color: #64c8ff;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.time-display {
+    font-size: 48px;
+    font-weight: 900;
+    color: #00ff88;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+    font-family: 'Courier New', monospace;
+    letter-spacing: 3px;
+}
+
+.date-display {
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 10px;
+}
+
+.day-display {
+    font-size: 16px;
+    color: #ff00ff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.add-timezone {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.timezone-select {
+    padding: 12px 20px;
+    border: 2px solid rgba(100, 200, 255, 0.3);
+    background: rgba(30, 30, 60, 0.8);
+    color: #64c8ff;
+    border-radius: 10px;
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.timezone-select:hover {
+    border-color: rgba(100, 200, 255, 0.8);
+}
+
+.timezone-select:focus {
+    outline: none;
+    border-color: #00ff88;
+}
+
+.add-btn {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #64c8ff, #00ff88);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Orbitron', monospace;
+    transition: all 0.3s;
+}
+
+.add-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(100, 200, 255, 0.6);
+}
+
+.remove-btn {
+    background: rgba(255, 0, 100, 0.2);
+    border: 1px solid rgba(255, 0, 100, 0.5);
+    color: #ff0064;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    transition: all 0.3s;
+    margin-top: 15px;
+}
+
+.remove-btn:hover {
+    background: rgba(255, 0, 100, 0.4);
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 32px;
+    }
+
+    .time-display {
+        font-size: 36px;
+    }
+
+    .clocks-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🌍 WORLD CLOCK</h1>
+    
+    <div class="add-timezone">
+        <select id="timezoneSelect" class="timezone-select">
+            <option value="">Select timezone to add...</option>
+        </select>
+        <button class="add-btn" onclick="addTimezone()">+ Add Timezone</button>
+    </div>
+
+    <div class="clocks-grid" id="clocksContainer">
+        <!-- Clocks will be added here dynamically -->
+    </div>
+</div>
+
+<script>
+const timezones = [
+    { name: 'New York (EST)', offset: 'America/New_York' },
+    { name: 'Los Angeles (PST)', offset: 'America/Los_Angeles' },
+    { name: 'London (GMT)', offset: 'Europe/London' },
+    { name: 'Paris (CET)', offset: 'Europe/Paris' },
+    { name: 'Tokyo (JST)', offset: 'Asia/Tokyo' },
+    { name: 'Sydney (AEDT)', offset: 'Australia/Sydney' },
+    { name: 'Dubai (GST)', offset: 'Asia/Dubai' },
+    { name: 'Singapore (SGT)', offset: 'Asia/Singapore' },
+    { name: 'Hong Kong (HKT)', offset: 'Asia/Hong_Kong' },
+    { name: 'Bangkok (ICT)', offset: 'Asia/Bangkok' },
+    { name: 'Dubai (GST)', offset: 'Asia/Dubai' },
+    { name: 'Mumbai (IST)', offset: 'Asia/Kolkata' },
+    { name: 'Mexico City (CST)', offset: 'America/Mexico_City' },
+    { name: 'São Paulo (BRT)', offset: 'America/Sao_Paulo' },
+    { name: 'Cairo (EET)', offset: 'Africa/Cairo' },
+    { name: 'Moscow (MSK)', offset: 'Europe/Moscow' },
+    { name: 'Istanbul (EET)', offset: 'Europe/Istanbul' },
+    { name: 'Auckland (NZDT)', offset: 'Pacific/Auckland' },
+    { name: 'Fiji (FJT)', offset: 'Pacific/Fiji' },
+    { name: 'Honolulu (HST)', offset: 'Pacific/Honolulu' }
+];
+
+let activeTimezones = ['America/New_York', 'Europe/London', 'Asia/Tokyo', 'Australia/Sydney'];
+
+function populateTimezoneSelect() {
+    const select = document.getElementById('timezoneSelect');
+    timezones.forEach(tz => {
+        const option = document.createElement('option');
+        option.value = tz.offset;
+        option.textContent = tz.name;
+        select.appendChild(option);
+    });
+}
+
+function addTimezone() {
+    const select = document.getElementById('timezoneSelect');
+    const value = select.value;
+    
+    if (value && !activeTimezones.includes(value)) {
+        activeTimezones.push(value);
+        select.value = '';
+        updateClocks();
+    }
+}
+
+function removeTimezone(offset) {
+    activeTimezones = activeTimezones.filter(tz => tz !== offset);
+    updateClocks();
+}
+
+function getTimeInTimezone(timezone) {
+    const now = new Date();
+    const formatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: timezone,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+    });
+    return formatter.format(now);
+}
+
+function getDateInTimezone(timezone) {
+    const now = new Date();
+    const formatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: timezone,
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+    });
+    return formatter.format(now);
+}
+
+function getDayInTimezone(timezone) {
+    const now = new Date();
+    const formatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: timezone,
+        weekday: 'long'
+    });
+    return formatter.format(now);
+}
+
+function updateClocks() {
+    const container = document.getElementById('clocksContainer');
+    container.innerHTML = '';
+
+    activeTimezones.forEach(offset => {
+        const tzData = timezones.find(tz => tz.offset === offset);
+        const time = getTimeInTimezone(offset);
+        const date = getDateInTimezone(offset);
+        const day = getDayInTimezone(offset);
+
+        const card = document.createElement('div');
+        card.className = 'clock-card';
+        card.innerHTML = `
+            <div class="timezone-name">${tzData.name}</div>
+            <div class="time-display">${time}</div>
+            <div class="date-display">${date}</div>
+            <div class="day-display">${day}</div>
+            <button class="remove-btn" onclick="removeTimezone('${offset}')">Remove</button>
+        `;
+        container.appendChild(card);
+    });
+}
+
+// Update clocks every second
+setInterval(updateClocks, 1000);
+
+// Initialize
+populateTimezoneSelect();
+updateClocks();
+</script>
+
+</body>
+</html>
