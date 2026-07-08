@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry, Guggu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff4d88,#7b2ff7);
+overflow:hidden;
+}
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:0;
+}
+
+.hearts span{
+position:absolute;
+bottom:-40px;
+font-size:24px;
+animation:float 8s linear infinite;
+opacity:.7;
+}
+
+@keyframes float{
+0%{transform:translateY(0) rotate(0deg);}
+100%{transform:translateY(-110vh) rotate(360deg);}
+}
+
+.card{
+width:90%;
+max-width:420px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:25px;
+text-align:center;
+color:white;
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+z-index:1;
+}
+
+h1{
+font-size:32px;
+margin-bottom:10px;
+}
+
+p{
+margin:15px 0;
+line-height:1.8;
+font-size:17px;
+}
+
+button{
+margin-top:20px;
+padding:15px 35px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff2d75;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#letter{
+display:none;
+margin-top:25px;
+animation:fade 1s;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="card">
+
+<h1>I'm Sorry, Guggu ❤️</h1>
+
+<p>
+I know one mistake can hurt more than a thousand good memories.
+</p>
+
+<button onclick="showLetter()">Open My Heart 💌</button>
+
+<div id="letter">
+
+<p>
+
+Dear Nandini,
+
+I'm truly sorry for bringing up your past during our argument.
+
+I know those words hurt you deeply, and I regret saying them.
+
+You trusted me with your heart, and instead of protecting your feelings, I ended up hurting them.
+
+You deserve love, respect, understanding, and patience—not painful reminders.
+
+I can't change what I said, but I promise to learn from it and become someone who makes you feel safe, valued, and loved.
+
+I'm not asking you to forget everything instantly.
+
+I'm only asking for a chance to make things right, one step at a time.
+
+You mean more to me than my ego, my anger, or any argument.
+
+I love you, Guggu. ❤️
+
+Forever yours,
+
+<b>Ishant ❤️</b>
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function showLetter(){
+document.getElementById("letter").style.display="block";
+}
+
+const hearts=document.getElementById("hearts");
+
+for(let i=0;i<40;i++){
+let heart=document.createElement("span");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"%";
+heart.style.animationDuration=(5+Math.random()*6)+"s";
+heart.style.fontSize=(15+Math.random()*25)+"px";
+heart.style.animationDelay=Math.random()*5+"s";
+hearts.appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>
